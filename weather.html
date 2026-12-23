@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=978d4628-005c-41cb-a38b-973252bd195d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>天气 · 薄荷清晨</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #022c22;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .serif { font-family: "Noto Serif SC", serif; }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 16% 10%, rgba(52, 211, 153, .22), transparent 42%),
+      radial-gradient(circle at 86% 86%, rgba(20, 184, 166, .16), transparent 46%);
+  }
+  .glass {
+    background: rgba(255, 255, 255, .4);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, .65);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .04);
+  }
+  .card-lift { transition: all .45s cubic-bezier(.22, 1, .36, 1); }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px -26px rgba(6, 78, 59, .55);
+  }
+  .clock-num { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .fade-in { animation: fadeUp .7s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes fadeUp {
+    from { opacity: 0; translate: 0 14px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+</style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-emerald-100 via-teal-50 to-[#f6f5ed] px-5 py-8 sm:py-12">
+
+  <main class="mx-auto w-full max-w-3xl">
+
+    <!-- 顶部：时钟 + 位置 -->
+    <header class="fade-in mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="glass inline-flex items-center gap-3 rounded-2xl px-5 py-3">
+        <span class="text-base">🕰️</span>
+        <div>
+          <p id="clock" class="clock-num text-[12.5px] font-700 text-emerald-900/80">2026年11月08日 00:00:00</p>
+          <p class="text-[9.5px] font-semibold uppercase tracking-[.24em] text-emerald-800/40">Local Time · 实时时钟</p>
+        </div>
+      </div>
+      <div class="glass inline-flex items-center gap-2 self-start rounded-full px-4 py-2 text-[11px] text-emerald-900/70 sm:self-auto">
+        <span>📍</span>
+        <span id="cityName" class="font-600">武汉市</span>
+        <span class="text-emerald-800/25">·</span>
+        <span class="text-emerald-800/45">30.59°N 114.30°E</span>
+      </div>
+    </header>
+
+    <!-- 当前天气 -->
+    <section class="fade-in glass card-lift overflow-hidden rounded-[34px] px-7 py-8 sm:px-10 sm:py-10" style="animation-delay:.08s">
+      <div class="flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="mb-1 text-[10px] font-700 uppercase tracking-[.3em] text-emerald-700/45">Now · 当前天气</p>
+          <div class="flex items-start gap-1">
+            <span id="temp" class="serif text-[78px] font-300 leading-none text-emerald-950">13</span>
+            <span class="serif mt-2 text-[26px] font-300 text-emerald-800/55">°C</span>
+          </div>
+          <p class="mt-3 text-[12.5px] text-emerald-900/55">
+            体感 <span id="feels" class="font-700 text-emerald-800/80">12°C</span>
+            <span class="mx-2 text-emerald-800/20">/</span>
+            今日 <span id="todayRange" class="font-600 text-emerald-800/70">16° ~ 9°</span>
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center gap-2 self-stretch justify-center sm:self-auto">
+          <span id="condIcon" class="text-[64px] leading-none">⛅</span>
+          <span id="condText" class="serif text-[15px] font-500 tracking-[.16em] text-emerald-900/75">多云</span>
+          <span class="text-[10px] uppercase tracking-[.2em] text-emerald-800/35">Wuhan · Hubei</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 未来三天 -->
+    <section class="fade-in mt-4" style="animation-delay:.16s">
+      <div class="mb-3 flex items-center justify-between px-1">
+        <p class="text-[10px] font-700 uppercase tracking-[.26em] text-emerald-800/45">Next 3 Days · 未来三天</p>
+        <p class="text-[10px] text-emerald-800/30">数据来源 Open-Meteo</p>
+      </div>
+      <div id="forecast" class="grid grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- 指标 -->
+    <section class="fade-in mt-4 grid grid-cols-2 gap-3" style="animation-delay:.24s">
+      <div class="glass card-lift rounded-3xl px-6 py-5">
+        <div class="flex items-center justify-between">
+          <p class="text-[10px] font-700 uppercase tracking-[.24em] text-emerald-800/45">Humidity</p>
+          <span class="text-base">💧</span>
+        </div>
+        <p class="mt-2">
+          <span id="humidity" class="serif text-[30px] font-400 text-emerald-950">62</span>
+          <span class="ml-1 text-[12px] text-emerald-800/45">%</span>
+        </p>
+        <p class="text-[10.5px] text-emerald-800/40">相对湿度</p>
+      </div>
+
+      <div class="glass card-lift rounded-3xl px-6 py-5">
+        <div class="flex items-center justify-between">
+          <p class="text-[10px] font-700 uppercase tracking-[.24em] text-emerald-800/45">Wind</p>
+          <span class="text-base">🍃</span>
+        </div>
+        <p class="mt-2">
+          <span id="wind" class="serif text-[30px] font-400 text-emerald-950">8.4</span>
+          <span class="ml-1 text-[12px] text-emerald-800/45">km/h</span>
+        </p>
+        <p class="text-[10.5px] text-emerald-800/40">风速</p>
+      </div>
+    </section>
+
+    <p id="sourceTip" class="mt-6 text-center text-[10.5px] tracking-[.08em] text-emerald-800/35">
+      · 实时数据由 Open-Meteo 提供 ·
+    </p>
+  </main>
+
+<script>
+(function () {
+  const API = 'https://api.open-meteo.com/v1/forecast?latitude=30.59&longitude=114.30&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai';
+
+  // WMO 天气代码 → 中文 + Emoji
+  const WMO = {
+    0: ['晴', '☀️'],
+    1: ['大致晴朗', '🌤️'],
+    2: ['多云', '⛅'],
+    3: ['阴', '☁️'],
+    45: ['有雾', '🌫️'],
+    48: ['雾凇', '🌫️'],
+    51: ['轻微毛毛雨', '🌦️'],
+    53: ['毛毛雨', '🌦️'],
+    55: ['浓密毛毛雨', '🌧️'],
+    56: ['冻毛毛雨', '🌧️'],
+    57: ['强冻毛毛雨', '🌧️'],
+    61: ['小雨', '🌦️'],
+    63: ['中雨', '🌧️'],
+    65: ['大雨', '🌧️'],
+    66: ['冻雨', '🌧️'],
+    67: ['强冻雨', '🌧️'],
+    71: ['小雪', '🌨️'],
+    73: ['中雪', '🌨️'],
+    75: ['大雪', '❄️'],
+    77: ['雪粒', '❄️'],
+    80: ['阵雨', '🌦️'],
+    81: ['强阵雨', '🌧️'],
+    82: ['暴雨', '⛈️'],
+    85: ['阵雪', '🌨️'],
+    86: ['强阵雪', '🌨️'],
+    95: ['雷阵雨', '⛈️'],
+    96: ['雷阵雨伴冰雹', '⛈️'],
+    99: ['强雷阵雨伴冰雹', '⛈️']
+  };
+
+  // 断网兜底：保证截图不白屏
+  const FALLBACK = {
+    city: '武汉市',
+    current: { temp: 13, feels: 12, humidity: 62, wind: 8.4, code: 2 },
+    days: [
+      { label: '今天', code: 2, max: 16, min: 9 },
+      { label: '明天', code: 61, max: 15, min: 8 },
+      { label: '后天', code: 3, max: 14, min: 7 }
+    ]
+  };
+
+  const clockEl = document.getElementById('clock');
+  const cityEl = document.getElementById('cityName');
+  const tempEl = document.getElementById('temp');
+  const feelsEl = document.getElementById('feels');
+  const rangeEl = document.getElementById('todayRange');
+  const iconEl = document.getElementById('condIcon');
+  const textEl = document.getElementById('condText');
+  const forecastEl = document.getElementById('forecast');
+  const humidityEl = document.getElementById('humidity');
+  const windEl = document.getElementById('wind');
+  const tipEl = document.getElementById('sourceTip');
+
+  function describe(code) {
+    return WMO[code] || ['未知天气', '🌫️'];
+  }
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  // 每秒刷新的真实时钟
+  function updateClock() {
+    const d = new Date();
+    clockEl.textContent = d.getFullYear() + '年' + pad(d.getMonth() + 1) + '月' + pad(d.getDate()) + '日 '
+      + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  function paint(data) {
+    const cur = data.current;
+    const info = describe(cur.code);
+    const today = data.days[0];
+
+    cityEl.textContent = data.city;
+    tempEl.textContent = Math.round(cur.temp);
+    feelsEl.textContent = Math.round(cur.feels) + '°C';
+    iconEl.textContent = info[1];
+    textEl.textContent = info[0];
+    humidityEl.textContent = Math.round(cur.humidity);
+    windEl.textContent = Math.round(cur.wind * 10) / 10;
+    if (today) {
+      rangeEl.textContent = Math.round(today.max) + '° ~ ' + Math.round(today.min) + '°';
+    }
+
+    forecastEl.innerHTML = '';
+    data.days.slice(0, 3).forEach(function (d) {
+      const w = describe(d.code);
+      const card = document.createElement('div');
+      card.className = 'glass card-lift rounded-3xl px-3 py-5 text-center';
+      card.innerHTML =
+        '<p class="text-[10.5px] font-700 uppercase tracking-[.16em] text-emerald-800/45">' + d.label + '</p>' +
+        '<p class="my-2 text-[30px] leading-none">' + w[1] + '</p>' +
+        '<p class="text-[11px] text-emerald-900/55">' + w[0] + '</p>' +
+        '<p class="mt-2 text-[11.5px] text-emerald-900/45">' +
+          '<span class="serif font-600 text-emerald-950/80">' + Math.round(d.max) + '°</span>' +
+          '<span class="mx-1 text-emerald-800/20">/</span>' +
+          Math.round(d.min) + '°' +
+        '</p>';
+      forecastEl.appendChild(card);
+    });
+  }
+
+  async function load() {
+    try {
+      const res = await fetch(API, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+
+      const labels = ['今天', '明天', '后天'];
+      const days = (j.daily && j.daily.time ? j.daily.time : []).slice(0, 3).map(function (t, i) {
+        return {
+          label: labels[i],
+          code: j.daily.weather_code[i],
+          max: j.daily.temperature_2m_max[i],
+          min: j.daily.temperature_2m_min[i]
+        };
+      });
+
+      paint({
+        city: '武汉市',
+        current: {
+          temp: j.current.temperature_2m,
+          feels: j.current.apparent_temperature,
+          humidity: j.current.relative_humidity_2m,
+          wind: j.current.wind_speed_10m,
+          code: j.current.weather_code
+        },
+        days: days.length ? days : FALLBACK.days
+      });
+
+      tipEl.textContent = '· 实时数据由 Open-Meteo 提供 ·';
+    } catch (e) {
+      paint(FALLBACK);
+      tipEl.textContent = '· 网络不可用，当前展示示例数据 ·';
+    }
+  }
+
+  // 先铺兜底数据，再请求实时数据，避免白屏
+  paint(FALLBACK);
+  load();
+})();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="978d4628-005c-41cb-a38b-973252bd195d" data-app-host="app.netlify.com" data-account-tier="free"></script>

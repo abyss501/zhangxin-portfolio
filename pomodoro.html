@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=978d4628-005c-41cb-a38b-973252bd195d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>番茄钟 · 深林专注</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --mint: #34d399; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #0b5f4a 0%, #064e3b 42%, #022c22 100%);
+    color: #ecfdf5;
+    font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .serif { font-family: "Noto Serif SC", serif; }
+
+  /* 林间光斑 */
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-a {
+    width: 520px; height: 520px;
+    left: -8%; top: -14%;
+    background: rgba(52, 211, 153, .18);
+    animation: drift 18s ease-in-out infinite;
+  }
+  .glow-b {
+    width: 420px; height: 420px;
+    right: -6%; bottom: -12%;
+    background: rgba(16, 185, 129, .16);
+    animation: drift 22s ease-in-out infinite reverse;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(22px, -18px) scale(1.08); }
+  }
+
+  .ring-progress {
+    transition: stroke-dashoffset .55s linear, opacity .4s ease;
+    filter: drop-shadow(0 0 10px rgba(52, 211, 153, .55));
+  }
+  .time-text {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+    text-shadow: 0 0 32px rgba(52, 211, 153, .35);
+  }
+  .glass-btn {
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: all .4s cubic-bezier(.22, 1, .36, 1);
+  }
+  .glass-btn:hover {
+    background: rgba(255, 255, 255, .13);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -18px rgba(0, 0, 0, .8);
+  }
+  .primary-btn {
+    background: linear-gradient(135deg, #34d399, #10b981);
+    color: #022c22;
+    box-shadow: 0 14px 34px -16px rgba(52, 211, 153, .8);
+    transition: all .4s cubic-bezier(.22, 1, .36, 1);
+  }
+  .primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 44px -16px rgba(52, 211, 153, .95);
+    filter: brightness(1.05);
+  }
+  .status-dot { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: .45; transform: scale(.9); }
+    50%      { opacity: 1; transform: scale(1.12); }
+  }
+</style>
+</head>
+<body class="relative flex min-h-screen items-center justify-center px-6 py-12">
+
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <main class="relative z-10 flex w-full max-w-lg flex-col items-center text-center">
+
+    <!-- 顶部标识 -->
+    <p class="mb-2 text-[10.5px] font-semibold uppercase tracking-[.42em] text-emerald-300/55">Deep Forest</p>
+    <h1 class="serif text-[19px] font-400 tracking-[.28em] text-emerald-50/85">专注番茄钟</h1>
+
+    <!-- 圆环 -->
+    <div class="relative mt-10">
+      <svg width="360" height="360" viewBox="0 0 360 360" class="max-w-[86vw]">
+        <circle cx="180" cy="180" r="160" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="9" />
+        <circle id="ring" class="ring-progress" cx="180" cy="180" r="160" fill="none"
+          stroke="url(#mintGrad)" stroke-width="9" stroke-linecap="round"
+          transform="rotate(-90 180 180)" />
+        <defs>
+          <linearGradient id="mintGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6ee7b7" />
+            <stop offset="100%" stop-color="#10b981" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- 环内文字 -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center">
+        <div id="time" class="serif time-text text-[64px] font-300 leading-none text-emerald-50">18:45</div>
+        <div class="mt-4 flex items-center gap-2">
+          <span class="status-dot h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+          <span id="status" class="text-[10.5px] font-semibold uppercase tracking-[.28em] text-emerald-300/80">FOCUSING · 专注中</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 按钮 -->
+    <div class="mt-10 flex items-center gap-4">
+      <button id="startBtn" class="primary-btn serif rounded-full px-10 py-3.5 text-sm font-500 tracking-[.14em]">
+        暂停
+      </button>
+      <button id="resetBtn" class="glass-btn serif rounded-full px-8 py-3.5 text-sm font-400 tracking-[.14em] text-emerald-50/85">
+        重置
+      </button>
+    </div>
+
+    <!-- 底部说明 -->
+    <div class="mt-10 flex items-center gap-3 text-[10.5px] tracking-[.16em] text-emerald-200/35">
+      <span>25 MIN 专注</span>
+      <span class="h-2.5 w-px bg-emerald-200/20"></span>
+      <span>5 MIN 休息</span>
+      <span class="h-2.5 w-px bg-emerald-200/20"></span>
+      <span>1 ROUND 一轮</span>
+    </div>
+  </main>
+
+<script>
+(function () {
+  const TOTAL = 25 * 60;
+  const CIRC = 2 * Math.PI * 160;
+
+  const ringEl = document.getElementById('ring');
+  const timeEl = document.getElementById('time');
+  const statusEl = document.getElementById('status');
+  const startBtn = document.getElementById('startBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  let remaining = 18 * 60 + 45;   // 默认定格 18:45
+  let running = false;
+  let started = false;            // 初始定格在「专注中」的展示态
+  let endAt = 0;
+  let timer = null;
+
+  ringEl.style.strokeDasharray = CIRC;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function render() {
+    timeEl.textContent = pad(Math.floor(remaining / 60)) + ':' + pad(remaining % 60);
+
+    const progress = remaining / TOTAL;
+    ringEl.style.strokeDashoffset = CIRC * (1 - progress);
+
+    if (remaining <= 0) {
+      statusEl.textContent = 'DONE · 完成一轮';
+      startBtn.textContent = '再来一轮';
+    } else if (running || !started) {
+      statusEl.textContent = 'FOCUSING · 专注中';
+      startBtn.textContent = '暂停';
+    } else if (remaining === TOTAL) {
+      statusEl.textContent = 'READY · 准备开始';
+      startBtn.textContent = '开始';
+    } else {
+      statusEl.textContent = 'PAUSED · 已暂停';
+      startBtn.textContent = '开始';
+    }
+  }
+
+  function stopTimer() {
+    if (timer) { clearInterval(timer); timer = null; }
+    running = false;
+  }
+
+  function tick() {
+    remaining = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+    if (remaining <= 0) {
+      stopTimer();
+      remaining = 0;
+    }
+    render();
+  }
+
+  function start() {
+    running = true;
+    endAt = Date.now() + remaining * 1000;
+    timer = setInterval(tick, 200);
+    render();
+  }
+
+  startBtn.addEventListener('click', function () {
+    if (running) {
+      stopTimer();
+      started = true;
+      render();
+      return;
+    }
+    if (remaining <= 0) remaining = TOTAL;
+    started = true;
+    start();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    stopTimer();
+    started = true;
+    remaining = TOTAL;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="978d4628-005c-41cb-a38b-973252bd195d" data-app-host="app.netlify.com" data-account-tier="free"></script>

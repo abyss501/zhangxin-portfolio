@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=978d4628-005c-41cb-a38b-973252bd195d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>林间笔记 · Markdown 编辑器</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Nunito:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" />
+<style>
+  :root { --cream: #f6f5ed; --oat: #fbf8ef; --ink: #2f3b2c; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Noto Serif SC", serif; }
+  .mono { font-family: "JetBrains Mono", "Consolas", monospace; }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(52, 211, 153, .13), transparent 40%),
+      radial-gradient(circle at 88% 88%, rgba(16, 185, 129, .1), transparent 44%);
+  }
+  .glass {
+    background: rgba(255, 255, 255, .7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .75);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .04);
+  }
+  #editor::placeholder { color: rgba(47, 59, 44, .28); }
+  #editor { caret-color: #10b981; }
+
+  /* 渲染样式 */
+  .md { font-size: 14.5px; line-height: 1.9; color: rgba(47, 59, 44, .88); overflow-wrap: anywhere; }
+  .md h1 {
+    font-family: "Noto Serif SC", serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: #0f3d2e;
+    margin: 4px 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(16, 185, 129, .28);
+  }
+  .md h2 {
+    font-family: "Noto Serif SC", serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #14532d;
+    margin: 22px 0 10px;
+  }
+  .md h3 {
+    font-family: "Noto Serif SC", serif;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #166534;
+    margin: 18px 0 8px;
+  }
+  .md p { margin: 10px 0; }
+  .md strong { font-weight: 700; color: #065f46; }
+  .md ul, .md ol { margin: 10px 0; padding-left: 4px; list-style: none; }
+  .md ul li { position: relative; padding-left: 22px; margin: 6px 0; }
+  .md ul li::before {
+    content: "🌿";
+    position: absolute;
+    left: 0; top: 1px;
+    font-size: 12px;
+  }
+  .md ol { padding-left: 20px; list-style: decimal; }
+  .md ol li { margin: 6px 0; }
+  .md blockquote {
+    margin: 14px 0;
+    padding: 10px 16px;
+    border-left: 2px solid rgba(16, 185, 129, .45);
+    background: rgba(236, 253, 245, .55);
+    border-radius: 0 12px 12px 0;
+    color: rgba(6, 78, 59, .75);
+    font-size: 13.5px;
+  }
+  .md blockquote p { margin: 0; }
+  .md code:not(pre code) {
+    background: #ecfdf5;
+    color: #047857;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .md pre {
+    margin: 14px 0;
+    border-radius: 14px;
+    overflow-x: auto;
+    border: 1px solid rgba(16, 185, 129, .16);
+    background: #f8f6ee !important;
+  }
+  .md pre code {
+    display: block;
+    padding: 16px 18px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    background: transparent !important;
+  }
+  .md hr { border: none; border-top: 1px dashed rgba(16, 185, 129, .3); margin: 20px 0; }
+  .md a { color: #059669; text-decoration: underline; text-underline-offset: 3px; }
+  ::selection { background: #d9f3e4; }
+</style>
+</head>
+<body class="p-4 sm:p-6">
+
+  <div class="mx-auto flex min-h-[calc(100vh-2rem)] w-full max-w-6xl flex-col md:h-[calc(100vh-3rem)]">
+
+    <!-- 顶栏 -->
+    <header class="glass mb-4 flex items-center justify-between rounded-3xl px-6 py-4">
+      <div class="flex items-center gap-3">
+        <span class="grid h-9 w-9 place-items-center rounded-2xl bg-emerald-100/80 text-base">🌿</span>
+        <div>
+          <h1 class="serif text-lg font-600 tracking-[.06em] text-emerald-950">林间笔记</h1>
+          <p class="text-[10.5px] tracking-[.14em] text-emerald-800/45">MARKDOWN · 实时预览</p>
+        </div>
+      </div>
+      <div class="hidden items-center gap-2 text-[11px] text-emerald-800/40 sm:flex">
+        <span id="wordCount">0 字</span>
+        <span class="text-emerald-800/20">|</span>
+        <span>左侧书写 · 右侧生长</span>
+      </div>
+    </header>
+
+    <!-- 编辑区 -->
+    <div class="glass grid flex-1 grid-cols-1 overflow-hidden rounded-3xl md:grid-cols-2">
+
+      <!-- 左：编辑 -->
+      <section class="flex min-h-0 min-w-0 flex-col bg-[#fbf8ef]/85">
+        <div class="flex items-center justify-between border-b border-emerald-100/70 px-6 py-3">
+          <span class="text-[10.5px] font-semibold uppercase tracking-[.24em] text-emerald-700/55">Editor</span>
+          <span class="text-[10.5px] text-emerald-800/35">Markdown</span>
+        </div>
+        <textarea id="editor" spellcheck="false"
+          class="mono h-[38vh] min-h-[200px] shrink-0 resize-none bg-transparent px-6 py-5 text-[13px] leading-[2] text-emerald-950/80 outline-none md:h-auto md:min-h-0 md:flex-1"></textarea>
+      </section>
+
+      <!-- 右：预览 -->
+      <section class="flex min-h-0 min-w-0 flex-col border-t border-dashed border-emerald-200/70 md:border-l md:border-t-0">
+        <div class="flex items-center justify-between border-b border-emerald-100/70 px-6 py-3">
+          <span class="text-[10.5px] font-semibold uppercase tracking-[.24em] text-emerald-700/55">Preview</span>
+          <span class="text-[10.5px] text-emerald-800/35">Notice</span>
+        </div>
+        <div id="preview" class="md min-h-[320px] flex-1 overflow-y-auto px-6 py-5 sm:px-7"></div>
+      </section>
+    </div>
+
+    <p class="mt-4 text-center text-[11px] tracking-wider text-emerald-800/35">· 文字是另一种光合作用 ·</p>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+(function () {
+  const DEFAULT_MD = [
+    '# 🌿 林间笔记',
+    '',
+    '在**安静**里写下今天的三件事，让思绪像藤蔓一样慢慢生长。',
+    '',
+    '## 今日清单',
+    '',
+    '- 🌿 复习数字经济重点',
+    '- ✍️ 完成前端截图作业',
+    '- 🍵 放松喝杯茶',
+    '',
+    '## 一段小代码',
+    '',
+    '```js',
+    'const mood = ["平静", "专注", "生长"];',
+    'console.log(mood.map(m => `今天很${m}`));',
+    '```',
+    '',
+    '> 慢一点，也是在生长。'
+  ].join('\n');
+
+  const editor = document.getElementById('editor');
+  const preview = document.getElementById('preview');
+  const wordCount = document.getElementById('wordCount');
+
+  editor.value = DEFAULT_MD;
+
+  function render() {
+    const src = editor.value;
+    preview.innerHTML = marked.parse(src);
+    preview.querySelectorAll('pre code').forEach(function (block) {
+      hljs.highlightElement(block);
+    });
+    wordCount.textContent = src.replace(/\s/g, '').length + ' 字';
+  }
+
+  let raf = null;
+  editor.addEventListener('input', function () {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="978d4628-005c-41cb-a38b-973252bd195d" data-app-host="app.netlify.com" data-account-tier="free"></script>

@@ -1,0 +1,542 @@
+# Decap CMS 配置：后台地址 = 站点域名/admin/
+# 登录方式用 Netlify Identity + Git Gateway，不需要单独申请 GitHub OAuth
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: 'assets/uploads'
+public_folder: '/assets/uploads'
+
+collections:
+  - name: copy
+    label: 网站文案
+    files:
+      - name: site
+        label: 全站文案
+        file: 'content/site.json'
+        fields:
+          - label: '左上角站名'
+            name: brand
+            widget: string
+          - label: '导航与品牌'
+            name: nav
+            widget: object
+            fields:
+              - label: '导航 · 首页'
+                name: home
+                widget: string
+              - label: '导航 · 关于我'
+                name: about
+                widget: string
+              - label: '导航 · 专业探索'
+                name: academic
+                widget: string
+              - label: '导航 · 作品集'
+                name: works
+                widget: string
+              - label: '导航 · 生活足迹'
+                name: life
+                widget: string
+              - label: '导航 · 联系我'
+                name: contact
+                widget: string
+          - label: '首页'
+            name: home
+            widget: object
+            fields:
+              - label: '顶部小徽章'
+                name: badge
+                widget: string
+              - label: '大标题第一行'
+                name: title1
+                widget: string
+              - label: '大标题第二行（绿色手写体）'
+                name: title2
+                widget: string
+              - label: '副标题'
+                name: sub
+                widget: string
+              - label: '一句话介绍'
+                name: line
+                widget: string
+              - label: '按钮文字'
+                name: cta
+                widget: text
+              - label: '底部英文小字'
+                name: foot
+                widget: string
+          - label: '关于我'
+            name: about
+            widget: object
+            fields:
+              - label: '小标题（Chapter 01）'
+                name: eye
+                widget: string
+              - label: '大标题'
+                name: title
+                widget: string
+              - label: '副标题'
+                name: sub
+                widget: string
+              - label: '标签一'
+                name: tag1
+                widget: string
+              - label: '标签二'
+                name: tag2
+                widget: string
+              - label: '标签三'
+                name: tag3
+                widget: string
+              - label: '标签四'
+                name: tag4
+                widget: string
+              - label: '卡片一'
+                name: c1
+                widget: object
+                fields:
+                  - label: '卡片一 · 角标'
+                    name: tag
+                    widget: string
+                  - label: '卡片一 · 标题'
+                    name: title
+                    widget: string
+                  - label: '卡片一 · 第一段'
+                    name: p1
+                    widget: text
+                  - label: '卡片一 · 第二段'
+                    name: p2
+                    widget: string
+              - label: '卡片二'
+                name: c2
+                widget: object
+                fields:
+                  - label: '卡片二 · 角标'
+                    name: tag
+                    widget: string
+                  - label: '卡片二 · 标题'
+                    name: title
+                    widget: string
+                  - label: '卡片二 · 第一段'
+                    name: p1
+                    widget: text
+                  - label: '卡片二 · 第二段'
+                    name: p2
+                    widget: string
+          - label: '专业探索'
+            name: acad
+            widget: object
+            fields:
+              - label: '小标题（Chapter 02）'
+                name: eye
+                widget: string
+              - label: '大标题'
+                name: title
+                widget: string
+              - label: '副标题'
+                name: sub
+                widget: string
+              - label: '成绩单标题'
+                name: gradeTitle
+                widget: string
+              - label: '成绩单右侧说明'
+                name: gradeMeta
+                widget: string
+              - label: '图表标题（GPA 走势）'
+                name: capGpa
+                widget: string
+              - label: '图表下方注释'
+                name: noteGpa
+                widget: string
+              - label: '图表标题（成绩分布）'
+                name: capDist
+                widget: string
+              - label: '分布图下方注释'
+                name: noteDist
+                widget: string
+              - label: '课程列表标题'
+                name: capCore
+                widget: string
+              - label: '学期学分标题'
+                name: capCredits
+                widget: string
+              - label: '学分下方注释'
+                name: noteCredits
+                widget: text
+              - label: '优秀结课标题'
+                name: capHonor
+                widget: string
+              - label: '优秀结课 · 标签一'
+                name: honor1
+                widget: string
+              - label: '优秀结课 · 标签二'
+                name: honor2
+                widget: string
+              - label: '指标一'
+                name: kpi1
+                widget: object
+                fields:
+                  - label: '指标一 · 数值（GPA）'
+                    name: num
+                    widget: string
+                  - label: '指标一 · 说明'
+                    name: label
+                    widget: string
+              - label: '指标二'
+                name: kpi2
+                widget: object
+                fields:
+                  - label: '指标二 · 数值（已修学分）'
+                    name: num
+                    widget: string
+                  - label: '指标二 · 说明'
+                    name: label
+                    widget: string
+              - label: '指标三'
+                name: kpi3
+                widget: object
+                fields:
+                  - label: '指标三 · 数值（90 分以上）'
+                    name: num
+                    widget: string
+                  - label: '指标三 · 说明'
+                    name: label
+                    widget: string
+              - label: '指标四'
+                name: kpi4
+                widget: object
+                fields:
+                  - label: '指标四 · 数值（Python）'
+                    name: num
+                    widget: string
+                  - label: '指标四 · 说明'
+                    name: label
+                    widget: string
+              - label: '小结'
+                name: quick1
+                widget: object
+                fields:
+                  - label: '小结 · 平均分'
+                    name: num
+                    widget: string
+                  - label: '小结 · 平均分说明'
+                    name: label
+                    widget: string
+              - label: '小结'
+                name: quick2
+                widget: object
+                fields:
+                  - label: '小结 · 不及格门数'
+                    name: num
+                    widget: string
+                  - label: '小结 · 不及格说明'
+                    name: label
+                    widget: string
+              - label: '学期一'
+                name: term1
+                widget: object
+                fields:
+                  - label: '学期一 · 名称'
+                    name: name
+                    widget: string
+                  - label: '学期一 · 学分'
+                    name: val
+                    widget: string
+              - label: '学期二'
+                name: term2
+                widget: object
+                fields:
+                  - label: '学期二 · 名称'
+                    name: name
+                    widget: string
+                  - label: '学期二 · 学分'
+                    name: val
+                    widget: string
+              - label: '拼图一'
+                name: n1
+                widget: object
+                fields:
+                  - label: '拼图一 · 标题'
+                    name: title
+                    widget: string
+                  - label: '拼图一 · 正文'
+                    name: p
+                    widget: string
+                  - label: '拼图一 · 英文角标'
+                    name: mark
+                    widget: string
+              - label: '拼图二'
+                name: n2
+                widget: object
+                fields:
+                  - label: '拼图二 · 标题'
+                    name: title
+                    widget: string
+                  - label: '拼图二 · 正文'
+                    name: p
+                    widget: string
+                  - label: '拼图二 · 英文角标'
+                    name: mark
+                    widget: string
+              - label: '拼图三'
+                name: n3
+                widget: object
+                fields:
+                  - label: '拼图三 · 标题'
+                    name: title
+                    widget: string
+                  - label: '拼图三 · 正文'
+                    name: p
+                    widget: string
+                  - label: '拼图三 · 英文角标'
+                    name: mark
+                    widget: string
+              - label: '拼图四'
+                name: n4
+                widget: object
+                fields:
+                  - label: '拼图四 · 标题'
+                    name: title
+                    widget: string
+                  - label: '拼图四 · 正文'
+                    name: p
+                    widget: string
+                  - label: '拼图四 · 英文角标'
+                    name: mark
+                    widget: string
+              - label: '卡片一'
+                name: c1
+                widget: object
+                fields:
+                  - label: '课程 1 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 1 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '卡片二'
+                name: c2
+                widget: object
+                fields:
+                  - label: '课程 2 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 2 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '卡片三'
+                name: c3
+                widget: object
+                fields:
+                  - label: '课程 3 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 3 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '课程 4'
+                name: c4
+                widget: object
+                fields:
+                  - label: '课程 4 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 4 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '课程 5'
+                name: c5
+                widget: object
+                fields:
+                  - label: '课程 5 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 5 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '课程 6'
+                name: c6
+                widget: object
+                fields:
+                  - label: '课程 6 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 6 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '课程 7'
+                name: c7
+                widget: object
+                fields:
+                  - label: '课程 7 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 7 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '课程 8'
+                name: c8
+                widget: object
+                fields:
+                  - label: '课程 8 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 8 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '课程 9'
+                name: c9
+                widget: object
+                fields:
+                  - label: '课程 9 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 9 · 分数（0-100）'
+                    name: score
+                    widget: string
+              - label: '课程 10'
+                name: c10
+                widget: object
+                fields:
+                  - label: '课程 10 · 名称'
+                    name: name
+                    widget: string
+                  - label: '课程 10 · 分数（0-100）'
+                    name: score
+                    widget: string
+          - label: '作品集'
+            name: works
+            widget: object
+            fields:
+              - label: '小标题（Chapter 03）'
+                name: eye
+                widget: string
+              - label: '大标题'
+                name: title
+                widget: string
+              - label: '副标题'
+                name: sub
+                widget: string
+              - label: '添加作品按钮文字'
+                name: btn
+                widget: string
+          - label: '生活足迹'
+            name: life
+            widget: object
+            fields:
+              - label: '小标题（Chapter 04）'
+                name: eye
+                widget: string
+              - label: '大标题'
+                name: title
+                widget: string
+              - label: '副标题'
+                name: sub
+                widget: string
+              - label: '卡片一'
+                name: c1
+                widget: object
+                fields:
+                  - label: '卡片一 · 标题'
+                    name: title
+                    widget: string
+                  - label: '卡片一 · 正文'
+                    name: p
+                    widget: text
+                  - label: '卡片一 · 英文角标'
+                    name: date
+                    widget: string
+              - label: '卡片二'
+                name: c2
+                widget: object
+                fields:
+                  - label: '卡片二 · 标题'
+                    name: title
+                    widget: string
+                  - label: '卡片二 · 正文'
+                    name: p
+                    widget: string
+                  - label: '卡片二 · 英文角标'
+                    name: date
+                    widget: string
+              - label: '卡片三'
+                name: c3
+                widget: object
+                fields:
+                  - label: '卡片三 · 标题'
+                    name: title
+                    widget: string
+                  - label: '卡片三 · 正文'
+                    name: p
+                    widget: string
+                  - label: '卡片三 · 英文角标'
+                    name: date
+                    widget: string
+          - label: '联系我'
+            name: contact
+            widget: object
+            fields:
+              - label: '小标题（Say Hello）'
+                name: eye
+                widget: string
+              - label: '大标题'
+                name: title
+                widget: string
+              - label: '正文'
+                name: p
+                widget: text
+              - label: '邮箱地址'
+                name: email
+                widget: string
+              - label: '信封底部署名'
+                name: foot
+                widget: string
+              - label: '页脚版权文字'
+                name: copy
+                widget: string
+          - label: '添加作品弹窗'
+            name: modal
+            widget: object
+            fields:
+              - label: '小标题'
+                name: eye
+                widget: string
+              - label: '标题'
+                name: title
+                widget: string
+              - label: '说明文字'
+                name: sub
+                widget: string
+              - label: '输入框一 · 标签'
+                name: labelTitle
+                widget: string
+              - label: '输入框二 · 标签'
+                name: labelUrl
+                widget: string
+              - label: '输入框三 · 标签'
+                name: labelDesc
+                widget: string
+              - label: '取消按钮'
+                name: cancel
+                widget: string
+              - label: '保存按钮'
+                name: save
+                widget: string
+  - name: works
+    label: 作品卡片
+    files:
+      - name: works
+        label: 作品列表
+        file: 'content/works.json'
+        fields:
+          - label: 作品
+            name: works
+            widget: list
+            label_singular: 一个作品
+            summary: '{{fields.title}}'
+            fields:
+              - { label: 作品名称, name: title, widget: string }
+              - { label: 作品链接, name: url, widget: string, required: false }
+              - { label: 一句话描述, name: description, widget: text, required: false }
+              - { label: '标签（英文逗号分隔）', name: tags, widget: string, required: false }
+              - { label: 右上角英文角标, name: kind, widget: string, required: false }
+              - { label: 排序数字（越小越靠前）, name: sort, widget: number, default: 1, value_type: int }

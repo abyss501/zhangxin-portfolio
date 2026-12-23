@@ -1,0 +1,44 @@
+{
+  "works": [
+    {
+      "title": "期末重点提炼 / 考前速记卡生成器",
+      "url": "https://funny-panda-28a937.netlify.app/",
+      "description": "把整学期重点压缩成可复用的速记卡片，按课程与章节自动整理，复习时一页一页翻过去就好。",
+      "tags": "HTML,JS,Netlify",
+      "kind": "",
+      "sort": 1
+    },
+    {
+      "title": "今日清单 · 森系待办",
+      "url": "todo.html",
+      "description": "奶白底与毛玻璃卡片，三态过滤、柔和绿色删除线，勾掉一件事就像落下一片叶子。",
+      "tags": "Tailwind,原生 JS",
+      "kind": "Frontend Practice",
+      "sort": 2
+    },
+    {
+      "title": "林间笔记 · Markdown 编辑器",
+      "url": "markdown.html",
+      "description": "左边书写右边生长，标题用衬线体，代码自动高亮，中间一条浅绿虚线作分栏。",
+      "tags": "marked.js,highlight.js",
+      "kind": "Frontend Practice",
+      "sort": 3
+    },
+    {
+      "title": "深林专注 · 番茄钟",
+      "url": "pomodoro.html",
+      "description": "深绿渐变里的薄荷色进度环，SVG 绘制，支持开始 / 暂停 / 重置与状态提示。",
+      "tags": "SVG,Timer",
+      "kind": "Frontend Practice",
+      "sort": 4
+    },
+    {
+      "title": "薄荷清晨 · 实时天气",
+      "url": "weather.html",
+      "description": "Open-Meteo 实时数据配每秒刷新的时钟，断网时自动兜底为示例数据，截图不白屏。",
+      "tags": "Fetch API,Open-Meteo",
+      "kind": "Frontend Practice",
+      "sort": 5
+    }
+  ]
+}
