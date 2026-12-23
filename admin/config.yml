@@ -1,12 +1,13 @@
 # Decap CMS 配置：后台地址 = 站点域名/admin/
-# 登录方式：Netlify Identity（已开 GitHub 第三方登录，可一键登录）
-# site_domain / identity_url 必须写全，否则登录页只会显示邮箱密码框
+# 登录方式：GitHub 账号直接授权（PKCE 流程，不输密码）
+# app_id 是 GitHub OAuth App 的公开标识（Client ID），不含密钥
 backend:
-  name: git-gateway
+  name: github
+  repo: abyss501/zhangxin-portfolio
   branch: main
-  site_domain: zhangxin-portfolio-0q0l.netlify.app
-  identity_url: /.netlify/identity
-  gateway_url: /.netlify/git
+  auth_type: pkce
+  app_id: Ov23licfgHvZjYAX2PEo
+
 
 media_folder: 'assets/uploads'
 public_folder: '/assets/uploads'
