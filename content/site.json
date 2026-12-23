@@ -1,114 +1,33 @@
 {
-  "brand": "张鑫 · 个人介绍",
-  "nav": {
-    "home": "首页",
-    "about": "关于我",
-    "academic": "专业探索",
-    "works": "作品集",
-    "life": "生活足迹",
-    "contact": "联系我"
-  },
-  "home": {
-    "badge": "VOL. 01 · DATA & CODE · SINCE 2024",
-    "title1": "向内求索，",
-    "title2": "向外生长",
-    "sub": "张鑫 | 数字经济大二在读",
-    "line": "在代码与经济学之间寻找逻辑，在声音与文字里感受生活。",
-    "cta": "开启探索\n          <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n            <path d=\"M5 12h14\" />\n            <path d=\"m13 6 6 6-6 6\" />\n          </svg>",
-    "foot": "Six Little Chapters"
-  },
   "about": {
-    "eye": "Chapter 01 · About",
-    "title": "一半理性，一半浪漫。",
-    "sub": "用数据和逻辑拆解世界，也用声音和文字收藏生活。",
     "c1": {
-      "tag": "理性的我",
-      "title": "把世界，拆成可理解的结构",
       "p1": "热爱数据与逻辑，沉迷 <strong>Vibe Coding</strong> —— 想到一个小点子，就立刻动手把它写成可以运行的东西。",
-      "p2": "正在努力成为既懂商业逻辑、又能动手写代码的复合型人才。"
+      "p2": "正在努力成为既懂商业逻辑、又能动手写代码的复合型人才。",
+      "tag": "理性的我",
+      "title": "把世界，拆成可理解的结构"
     },
     "c2": {
-      "tag": "感性的我",
-      "title": "把生活，过成有温度的样子",
       "p1": "班级干部，习惯在琐碎里把人和事安顿好；也曾参与学院成人典礼演唱，站上舞台就不紧张。",
-      "p2": "热爱声乐与深度阅读，相信表达是最温柔的连接方式。"
+      "p2": "热爱声乐与深度阅读，相信表达是最温柔的连接方式。",
+      "tag": "感性的我",
+      "title": "把生活，过成有温度的样子"
     },
+    "eye": "Chapter 01 · About",
+    "sub": "用数据和逻辑拆解世界，也用声音和文字收藏生活。",
     "tag1": "#数字经济",
     "tag2": "#班委",
     "tag3": "#Python初探",
-    "tag4": "#信息检索达人"
+    "tag4": "#信息检索达人",
+    "title": "一半理性，一半浪漫。"
   },
   "acad": {
-    "eye": "Chapter 02 · Academic",
-    "title": "大一学年的知识拼图。",
-    "sub": "四块拼图，拼出一个既能看懂商业、又能动手验证的自己。",
-    "gradeTitle": "成绩单摘要",
-    "gradeMeta": "2025–2026 学年 · 数据取自教务系统",
-    "kpi1": {
-      "num": "3.32",
-      "label": "平均学分绩点"
-    },
-    "kpi2": {
-      "num": "53.5",
-      "label": "已修学分"
-    },
-    "kpi3": {
-      "num": "9",
-      "label": "90 分以上课程"
-    },
-    "kpi4": {
-      "num": "100",
-      "label": "Python 实践满分"
-    },
-    "capGpa": "GPA · 学期走势",
-    "noteGpa": "满绩 4.0。较上学期 +0.001，在课程难度上升的同时没有掉档。",
-    "capDist": "分布 · 课程成绩",
-    "noteDist": "27 门课程：9 门 90 分以上，无不及格，3 门以「优秀」结课。",
-    "quick1": {
-      "num": "85.2",
-      "label": "已评分课程平均分"
-    },
-    "quick2": {
-      "num": "0",
-      "label": "不及格课程"
-    },
-    "capCore": "Core Courses · 专业核心课",
-    "capCredits": "Credits · 学期学分",
-    "term1": {
-      "name": "大一上",
-      "val": "22.25"
-    },
-    "term2": {
-      "name": "大一下",
-      "val": "31.25"
-    },
-    "noteCredits": "两学期共修 53.5 学分；下学期加量修读高等数学 B 下、线性代数、Python 等硬课。",
-    "capHonor": "优秀结课",
-    "honor1": "形势与政策 ×2",
-    "honor2": "数字经济暑期卓越学堂",
-    "n1": {
-      "title": "商业底层逻辑",
-      "p": "深耕《数字经济专业导论》、宏微观经济学，理解价格、供给与需求如何塑造真实世界。",
-      "mark": "Business Logic"
-    },
-    "n2": {
-      "title": "代码与数据",
-      "p": "掌握《计算机基础与 Python》，尝试用代码清洗数据、跑通一个又一个小脚本。",
-      "mark": "Code & Data"
-    },
-    "n3": {
-      "title": "信息素养",
-      "p": "通过《信息检索》与《人工智能》课程，能快速找到信息，也熟练运用 AI 工具提效。",
-      "mark": "Information"
-    },
-    "n4": {
-      "title": "综合素养",
-      "p": "《军事理论》《心理健康》等课程同步推进，让专业之外的部分也稳稳长起来。",
-      "mark": "Balance"
-    },
     "c1": {
       "name": "Python 综合实践",
       "score": "100"
+    },
+    "c10": {
+      "name": "高等数学 B 下",
+      "score": "67"
     },
     "c2": {
       "name": "数字经济专业导论",
@@ -142,53 +61,134 @@
       "name": "宏观经济学",
       "score": "69"
     },
-    "c10": {
-      "name": "高等数学 B 下",
-      "score": "67"
-    }
+    "capCore": "Core Courses · 专业核心课",
+    "capCredits": "Credits · 学期学分",
+    "capDist": "分布 · 课程成绩",
+    "capGpa": "GPA · 学期走势",
+    "capHonor": "优秀结课",
+    "eye": "Chapter 02 · Academic",
+    "gradeMeta": "2025–2026 学年 · 数据取自教务系统",
+    "gradeTitle": "成绩单摘要",
+    "honor1": "形势与政策 ×2",
+    "honor2": "数字经济暑期卓越学堂",
+    "kpi1": {
+      "label": "平均学分绩点",
+      "num": "3.32"
+    },
+    "kpi2": {
+      "label": "已修学分",
+      "num": "53.5"
+    },
+    "kpi3": {
+      "label": "90 分以上课程",
+      "num": "9"
+    },
+    "kpi4": {
+      "label": "Python 实践满分",
+      "num": "100"
+    },
+    "n1": {
+      "mark": "Business Logic",
+      "p": "深耕《数字经济专业导论》、宏微观经济学，理解价格、供给与需求如何塑造真实世界。",
+      "title": "商业底层逻辑"
+    },
+    "n2": {
+      "mark": "Code & Data",
+      "p": "掌握《计算机基础与 Python》，尝试用代码清洗数据、跑通一个又一个小脚本。",
+      "title": "代码与数据"
+    },
+    "n3": {
+      "mark": "Information",
+      "p": "通过《信息检索》与《人工智能》课程，能快速找到信息，也熟练运用 AI 工具提效。",
+      "title": "信息素养"
+    },
+    "n4": {
+      "mark": "Balance",
+      "p": "《军事理论》《心理健康》等课程同步推进，让专业之外的部分也稳稳长起来。",
+      "title": "综合素养"
+    },
+    "noteCredits": "两学期共修 53.5 学分；下学期加量修读高等数学 B 下、线性代数、Python 等硬课。",
+    "noteDist": "27 门课程：9 门 90 分以上，无不及格，3 门以「优秀」结课。",
+    "noteGpa": "满绩 4.0。较上学期 +0.001，在课程难度上升的同时没有掉档。",
+    "quick1": {
+      "label": "已评分课程平均分",
+      "num": "85.2"
+    },
+    "quick2": {
+      "label": "不及格课程",
+      "num": "0"
+    },
+    "sub": "四块拼图，拼出一个既能看懂商业、又能动手验证的自己。",
+    "term1": {
+      "name": "大一上",
+      "val": "22.25"
+    },
+    "term2": {
+      "name": "大一下",
+      "val": "31.25"
+    },
+    "title": "大一学年的知识拼图。"
   },
-  "works": {
-    "eye": "Chapter 03 · Works",
-    "title": "在代码中，创造小小奇迹。",
-    "sub": "这里收录我的探索项目，也可以把你的作品一起钉在这张手账上。",
-    "btn": "添加新作品"
+  "brand": "张鑫 · 个人介绍",
+  "contact": {
+    "copy": "© 2026 张鑫 · 个人介绍　|　用数据与文字，记录向内生长的每一步",
+    "email": "3458557179@qq.com",
+    "eye": "Say Hello",
+    "foot": "张鑫 · 数字经济",
+    "p": "如果你也对数据、代码或文字感兴趣，或者只是想聊聊最近在做什么 —— 欢迎写信给我。",
+    "title": "期待与你交流"
+  },
+  "home": {
+    "badge": "VOL. 01 · DATA & CODE · SINCE 2024",
+    "cta": "开启探索\n          <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n            <path d=\"M5 12h14\" />\n            <path d=\"m13 6 6 6-6 6\" />\n          </svg>",
+    "foot": "Six Little Chapters -test-",
+    "line": "在代码与经济学之间寻找逻辑，在声音与文字里感受生活。",
+    "sub": "张鑫 | 数字经济大二在读",
+    "title1": "向内求索，",
+    "title2": "向外生长"
   },
   "life": {
-    "eye": "Chapter 04 · Life",
-    "title": "把日常，画成一场奇遇。",
-    "sub": "没什么惊天动地的大事，但每一格都很值得被记住。",
     "c1": {
-      "title": "集体荣誉",
+      "date": "Sports Meeting",
       "p": "在学院运动会中积极报名、全程参与，获得学院通报表扬。跑道和看台上的热闹，都属于我们班。",
-      "date": "Sports Meeting"
+      "title": "集体荣誉"
     },
     "c2": {
-      "title": "文艺活动",
+      "date": "Ceremony Stage",
       "p": "参与学院成人典礼演唱，从排练到正式演出，享受聚光灯落下时的那几分钟心跳声。",
-      "date": "Ceremony Stage"
+      "title": "文艺活动"
     },
     "c3": {
-      "title": "日常习惯",
+      "date": "Keep Curious",
       "p": "坚持阅读与学习新事物，把每个「这个我想试试」都记下来，然后一个一个去完成。",
-      "date": "Keep Curious"
-    }
-  },
-  "contact": {
-    "eye": "Say Hello",
-    "title": "期待与你交流",
-    "p": "如果你也对数据、代码或文字感兴趣，或者只是想聊聊最近在做什么 —— 欢迎写信给我。",
-    "email": "3458557179@qq.com",
-    "foot": "张鑫 · 数字经济",
-    "copy": "© 2026 张鑫 · 个人介绍　|　用数据与文字，记录向内生长的每一步"
+      "title": "日常习惯"
+    },
+    "eye": "Chapter 04 · Life",
+    "sub": "没什么惊天动地的大事，但每一格都很值得被记住。",
+    "title": "把日常，画成一场奇遇。"
   },
   "modal": {
+    "cancel": "再想想",
     "eye": "A New Little Thing",
-    "title": "钉一件新作品",
-    "sub": "写下它的名字、一句介绍，和它可以被打开的地方。",
+    "labelDesc": "一句话描述",
     "labelTitle": "作品名称",
     "labelUrl": "作品链接",
-    "labelDesc": "一句话描述",
-    "cancel": "再想想",
-    "save": "保存作品"
+    "save": "保存作品",
+    "sub": "写下它的名字、一句介绍，和它可以被打开的地方。",
+    "title": "钉一件新作品"
+  },
+  "nav": {
+    "about": "关于我",
+    "academic": "专业探索",
+    "contact": "联系我",
+    "home": "首页",
+    "life": "生活足迹",
+    "works": "作品集"
+  },
+  "works": {
+    "btn": "添加新作品",
+    "eye": "Chapter 03 · Works",
+    "sub": "这里收录我的探索项目，也可以把你的作品一起钉在这张手账上。",
+    "title": "在代码中，创造小小奇迹。"
   }
 }
