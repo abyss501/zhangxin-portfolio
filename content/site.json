@@ -141,7 +141,7 @@
   "home": {
     "badge": "VOL. 01 · DATA & CODE · SINCE 2024",
     "cta": "开启探索\n          <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n            <path d=\"M5 12h14\" />\n            <path d=\"m13 6 6 6-6 6\" />\n          </svg>",
-    "foot": "Six Little Chapters -test-",
+    "foot": "Six Little Chapters",
     "line": "在代码与经济学之间寻找逻辑，在声音与文字里感受生活。",
     "sub": "张鑫 | 数字经济大二在读",
     "title1": "向内求索，",
