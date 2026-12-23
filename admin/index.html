@@ -6,6 +6,17 @@
   <title>内容管理 · 张鑫的个人网站</title>
 </head>
 <body>
+  <script>
+  // 没有登录态时自动去 GitHub 授权（不用密码）；同一标签页只尝试一次，防止死循环
+  (function () {
+    var user = null;
+    try { user = JSON.parse(localStorage.getItem('gotrue.user') || 'null'); } catch (e) {}
+    if (!user && !sessionStorage.getItem('gh_oauth_tried')) {
+      sessionStorage.setItem('gh_oauth_tried', '1');
+      window.location.replace('/.netlify/identity/authorize?provider=github');
+    }
+  })();
+  </script>
   <!-- Decap CMS 加载器：配置在同目录 config.yml -->
   <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"></script>
 </body>
