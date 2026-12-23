@@ -22,6 +22,12 @@ export default async (req) => {
   }
 
   if (req.method === 'POST') {
+    // 写入必须带正确密码：密码存在 Netlify 环境变量 EDIT_KEY 里
+    const expected = process.env.EDIT_KEY || '';
+    const given = req.headers.get('x-edit-key') || '';
+    if (!expected || given !== expected) {
+      return Response.json({ ok: false, message: '密码不对' }, { status: 401 });
+    }
     const body = await req.json();
     if (body.site) await store.setJSON('site', body.site);
     if (body.works) await store.setJSON('works', body.works);

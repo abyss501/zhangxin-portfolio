@@ -38,11 +38,14 @@
 <body>
 <div class="bar">
   <div><b>编辑网站内容</b><span class="tip">改完点右下角「保存并上线」，刷新网站即可看到</span></div>
-  <a class="btn" href="/" target="_blank" rel="noopener">查看网站</a>
+  <div style="display:flex;gap:8px;align-items:center">
+    <input id="pwd" type="password" placeholder="修改密码" style="width:130px;padding:7px 10px" />
+    <a class="btn" href="/" target="_blank" rel="noopener">查看网站</a>
+  </div>
 </div>
 
 <div class="wrap">
-  <p class="warn">这个页面不加登录，知道网址的人都能进来修改内容。请只自己使用，不要外发链接。</p>
+  <p class="warn">任何人都能打开这个页面查看，但只有输入正确密码才能保存修改。</p>
   <div id="mount"></div>
 </div>
 
@@ -183,21 +186,31 @@
       });
   }
 
+  var pwdEl = document.getElementById('pwd');
+  pwdEl.value = localStorage.getItem('edit_key') || '';
+
   saveBtn.onclick = function () {
+    var key = pwdEl.value.trim();
+    if (!key) { toast('请输入修改密码'); pwdEl.focus(); return; }
+    localStorage.setItem('edit_key', key);
+
     saveBtn.disabled = true;
     statusEl.textContent = '正在保存…';
     fetch('/.netlify/functions/content', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-edit-key': key },
       body: JSON.stringify({ site: state.site, works: { works: state.works } })
-    }).then(function (r) { return r.json(); }).then(function () {
+    }).then(function (r) {
+      if (r.status === 401) throw new Error('pwd');
+      return r.json();
+    }).then(function () {
       saveBtn.disabled = false;
       statusEl.textContent = '已保存，刷新网站即可看到';
       toast('保存成功，刷新网站就能看到');
-    }).catch(function () {
+    }).catch(function (e) {
       saveBtn.disabled = false;
-      statusEl.textContent = '保存失败，请重试';
-      toast('保存失败，请检查网络');
+      statusEl.textContent = '保存失败';
+      toast(e && e.message === 'pwd' ? '密码不对，请重新输入' : '保存失败，请检查网络');
     });
   };
 
