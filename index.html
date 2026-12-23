@@ -1613,13 +1613,21 @@ body {
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    getJSON('content/site.json').then(function (json) {
-      if (json) applyContent(flatten(json, '', {}));
-    });
-    getJSON('content/works.json').then(function (json) {
-      if (json && typeof window.__applyWorks === 'function') {
-        window.__applyWorks(json.works || []);
+    // 先读线上内容接口（编辑页保存后立即生效），读不到再退回仓库里的 JSON
+    getJSON('/.netlify/functions/content').then(function (data) {
+      if (data && data.site) {
+        applyContent(flatten(data.site, '', {}));
+        if (typeof window.__applyWorks === 'function') {
+          window.__applyWorks((data.works && data.works.works) || []);
+        }
+        return;
       }
+      getJSON('content/site.json').then(function (site) {
+        if (site) applyContent(flatten(site, '', {}));
+      });
+      getJSON('content/works.json').then(function (w) {
+        if (w && typeof window.__applyWorks === 'function') window.__applyWorks(w.works || []);
+      });
     });
   });
 })();
@@ -1656,6 +1664,15 @@ body {
     <a class="nav-link" href="#" data-page="contact" data-c="nav.contact">联系我</a>
   </nav>
 </header>
+
+<!-- 线上编辑入口：打开即可改，保存后立即生效 -->
+<a class="admin-fab" href="editor/" title="编辑网站内容" aria-label="编辑网站内容">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+  </svg>
+  <span>编辑内容</span>
+</a>
 
 <main class="stage">
 

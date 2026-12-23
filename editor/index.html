@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>编辑网站内容</title>
+<style>
+  :root{--cream:#f6f5ed;--paper:#fcfbf8;--ink:#34412f;--muted:#7d8a75;--sage:#5f8b63;--sage-deep:#3f5d42;--line:rgba(95,139,99,.16);--dash:rgba(95,139,99,.34)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.7 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(14px,3vw,28px);background:rgba(246,245,237,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .bar b{font-size:15px;letter-spacing:.05em}
+  .bar .tip{font-size:12px;color:var(--muted);margin-left:10px}
+  .btn{padding:8px 16px;font-size:13px;border-radius:9px;cursor:pointer;border:1px solid var(--dash);background:var(--paper);color:var(--sage-deep);text-decoration:none;white-space:nowrap}
+  .btn.primary{background:var(--sage);border-color:var(--sage);color:#fff}
+  .btn.primary:disabled{opacity:.6;cursor:default}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px clamp(14px,3vw,28px) 90px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+  .card h2{margin:0 0 3px;font-size:16px}
+  .card .desc{margin:0 0 16px;font-size:12.5px;color:var(--muted)}
+  .field{display:block;margin-bottom:13px}
+  .field .lbl{display:block;font-size:12.5px;color:var(--sage-deep);margin-bottom:5px}
+  input,textarea{width:100%;padding:9px 11px;font:inherit;font-size:14px;border:1px solid var(--dash);border-radius:9px;background:#fff;color:var(--ink);outline:none}
+  input:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(95,139,99,.12)}
+  textarea{resize:vertical;line-height:1.65}
+  .work{border:1px dashed var(--dash);border-radius:12px;padding:13px 14px;margin-bottom:12px;background:#fff}
+  .work-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .mini{padding:3px 9px;font-size:12px;border-radius:7px;cursor:pointer;border:1px solid var(--dash);background:var(--paper);color:var(--sage-deep);margin-left:4px}
+  .mini.danger{color:#a3544d;border-color:rgba(163,84,77,.3)}
+  .savebar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px clamp(14px,3vw,28px);background:rgba(252,251,248,.95);border-top:1px solid var(--line)}
+  .savebar .st{margin-right:auto;font-size:12.5px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,12px);padding:10px 18px;border-radius:11px;background:var(--sage-deep);color:#fff;font-size:13px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .warn{font-size:12px;color:#a3544d;background:#fdf1ef;border:1px dashed rgba(163,84,77,.35);border-radius:10px;padding:8px 12px;margin-bottom:16px}
+  @media(max-width:640px){.bar .tip{display:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div><b>编辑网站内容</b><span class="tip">改完点右下角「保存并上线」，刷新网站即可看到</span></div>
+  <a class="btn" href="/" target="_blank" rel="noopener">查看网站</a>
+</div>
+
+<div class="wrap">
+  <p class="warn">这个页面不加登录，知道网址的人都能进来修改内容。请只自己使用，不要外发链接。</p>
+  <div id="mount"></div>
+</div>
+
+<div class="savebar">
+  <span class="st" id="status">正在加载…</span>
+  <button class="btn primary" id="save" disabled>保存并上线</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script id="schema" type="application/json">[{"name": "导航与品牌", "desc": "左上角站名和右上角六个导航按钮的文字", "fields": [{"k": "brand", "l": "左上角站名"}, {"k": "nav.home", "l": "导航 · 首页"}, {"k": "nav.about", "l": "导航 · 关于我"}, {"k": "nav.academic", "l": "导航 · 专业探索"}, {"k": "nav.works", "l": "导航 · 作品集"}, {"k": "nav.life", "l": "导航 · 生活足迹"}, {"k": "nav.contact", "l": "导航 · 联系我"}]}, {"name": "首页", "desc": "打开网站第一眼看到的内容", "fields": [{"k": "home.badge", "l": "顶部小徽章"}, {"k": "home.title1", "l": "大标题第一行"}, {"k": "home.title2", "l": "大标题第二行（绿色手写体）"}, {"k": "home.sub", "l": "副标题"}, {"k": "home.line", "l": "一句话介绍"}, {"k": "home.cta", "l": "按钮文字"}, {"k": "home.foot", "l": "底部英文小字"}]}, {"name": "关于我", "desc": "两张卡片 + 四个标签", "fields": [{"k": "about.eye", "l": "小标题（Chapter 01）"}, {"k": "about.title", "l": "大标题"}, {"k": "about.sub", "l": "副标题"}, {"k": "about.c1.tag", "l": "卡片一 · 角标"}, {"k": "about.c1.title", "l": "卡片一 · 标题"}, {"k": "about.c1.p1", "l": "卡片一 · 第一段"}, {"k": "about.c1.p2", "l": "卡片一 · 第二段"}, {"k": "about.c2.tag", "l": "卡片二 · 角标"}, {"k": "about.c2.title", "l": "卡片二 · 标题"}, {"k": "about.c2.p1", "l": "卡片二 · 第一段"}, {"k": "about.c2.p2", "l": "卡片二 · 第二段"}, {"k": "about.tag1", "l": "标签一"}, {"k": "about.tag2", "l": "标签二"}, {"k": "about.tag3", "l": "标签三"}, {"k": "about.tag4", "l": "标签四"}]}, {"name": "专业探索", "desc": "成绩单摘要、课程分数、学分与四块拼图", "fields": [{"k": "acad.eye", "l": "小标题（Chapter 02）"}, {"k": "acad.title", "l": "大标题"}, {"k": "acad.sub", "l": "副标题"}, {"k": "acad.gradeTitle", "l": "成绩单标题"}, {"k": "acad.gradeMeta", "l": "成绩单右侧说明"}, {"k": "acad.kpi1.num", "l": "指标一 · 数值（GPA）"}, {"k": "acad.kpi1.label", "l": "指标一 · 说明"}, {"k": "acad.kpi2.num", "l": "指标二 · 数值（已修学分）"}, {"k": "acad.kpi2.label", "l": "指标二 · 说明"}, {"k": "acad.kpi3.num", "l": "指标三 · 数值（90 分以上）"}, {"k": "acad.kpi3.label", "l": "指标三 · 说明"}, {"k": "acad.kpi4.num", "l": "指标四 · 数值（Python）"}, {"k": "acad.kpi4.label", "l": "指标四 · 说明"}, {"k": "acad.capGpa", "l": "图表标题（GPA 走势）"}, {"k": "acad.noteGpa", "l": "图表下方注释"}, {"k": "acad.capDist", "l": "图表标题（成绩分布）"}, {"k": "acad.noteDist", "l": "分布图下方注释"}, {"k": "acad.quick1.num", "l": "小结 · 平均分"}, {"k": "acad.quick1.label", "l": "小结 · 平均分说明"}, {"k": "acad.quick2.num", "l": "小结 · 不及格门数"}, {"k": "acad.quick2.label", "l": "小结 · 不及格说明"}, {"k": "acad.capCore", "l": "课程列表标题"}, {"k": "acad.capCredits", "l": "学期学分标题"}, {"k": "acad.term1.name", "l": "学期一 · 名称"}, {"k": "acad.term1.val", "l": "学期一 · 学分"}, {"k": "acad.term2.name", "l": "学期二 · 名称"}, {"k": "acad.term2.val", "l": "学期二 · 学分"}, {"k": "acad.noteCredits", "l": "学分下方注释"}, {"k": "acad.capHonor", "l": "优秀结课标题"}, {"k": "acad.honor1", "l": "优秀结课 · 标签一"}, {"k": "acad.honor2", "l": "优秀结课 · 标签二"}, {"k": "acad.n1.title", "l": "拼图一 · 标题"}, {"k": "acad.n1.p", "l": "拼图一 · 正文"}, {"k": "acad.n1.mark", "l": "拼图一 · 英文角标"}, {"k": "acad.n2.title", "l": "拼图二 · 标题"}, {"k": "acad.n2.p", "l": "拼图二 · 正文"}, {"k": "acad.n2.mark", "l": "拼图二 · 英文角标"}, {"k": "acad.n3.title", "l": "拼图三 · 标题"}, {"k": "acad.n3.p", "l": "拼图三 · 正文"}, {"k": "acad.n3.mark", "l": "拼图三 · 英文角标"}, {"k": "acad.n4.title", "l": "拼图四 · 标题"}, {"k": "acad.n4.p", "l": "拼图四 · 正文"}, {"k": "acad.n4.mark", "l": "拼图四 · 英文角标"}, {"k": "acad.c1.name", "l": "课程 1 · 名称"}, {"k": "acad.c1.score", "l": "课程 1 · 分数（0-100）"}, {"k": "acad.c2.name", "l": "课程 2 · 名称"}, {"k": "acad.c2.score", "l": "课程 2 · 分数（0-100）"}, {"k": "acad.c3.name", "l": "课程 3 · 名称"}, {"k": "acad.c3.score", "l": "课程 3 · 分数（0-100）"}, {"k": "acad.c4.name", "l": "课程 4 · 名称"}, {"k": "acad.c4.score", "l": "课程 4 · 分数（0-100）"}, {"k": "acad.c5.name", "l": "课程 5 · 名称"}, {"k": "acad.c5.score", "l": "课程 5 · 分数（0-100）"}, {"k": "acad.c6.name", "l": "课程 6 · 名称"}, {"k": "acad.c6.score", "l": "课程 6 · 分数（0-100）"}, {"k": "acad.c7.name", "l": "课程 7 · 名称"}, {"k": "acad.c7.score", "l": "课程 7 · 分数（0-100）"}, {"k": "acad.c8.name", "l": "课程 8 · 名称"}, {"k": "acad.c8.score", "l": "课程 8 · 分数（0-100）"}, {"k": "acad.c9.name", "l": "课程 9 · 名称"}, {"k": "acad.c9.score", "l": "课程 9 · 分数（0-100）"}, {"k": "acad.c10.name", "l": "课程 10 · 名称"}, {"k": "acad.c10.score", "l": "课程 10 · 分数（0-100）"}]}, {"name": "作品集", "desc": "这一页的标题文字（作品卡片在下方「作品卡片管理」里改）", "fields": [{"k": "works.eye", "l": "小标题（Chapter 03）"}, {"k": "works.title", "l": "大标题"}, {"k": "works.sub", "l": "副标题"}, {"k": "works.btn", "l": "添加作品按钮文字"}]}, {"name": "生活足迹", "desc": "三张生活卡片", "fields": [{"k": "life.eye", "l": "小标题（Chapter 04）"}, {"k": "life.title", "l": "大标题"}, {"k": "life.sub", "l": "副标题"}, {"k": "life.c1.title", "l": "卡片一 · 标题"}, {"k": "life.c1.p", "l": "卡片一 · 正文"}, {"k": "life.c1.date", "l": "卡片一 · 英文角标"}, {"k": "life.c2.title", "l": "卡片二 · 标题"}, {"k": "life.c2.p", "l": "卡片二 · 正文"}, {"k": "life.c2.date", "l": "卡片二 · 英文角标"}, {"k": "life.c3.title", "l": "卡片三 · 标题"}, {"k": "life.c3.p", "l": "卡片三 · 正文"}, {"k": "life.c3.date", "l": "卡片三 · 英文角标"}]}, {"name": "联系我", "desc": "信封卡片、邮箱和页脚", "fields": [{"k": "contact.eye", "l": "小标题（Say Hello）"}, {"k": "contact.title", "l": "大标题"}, {"k": "contact.p", "l": "正文"}, {"k": "contact.email", "l": "邮箱地址"}, {"k": "contact.foot", "l": "信封底部署名"}, {"k": "contact.copy", "l": "页脚版权文字"}]}, {"name": "添加作品弹窗", "desc": "访客点「添加新作品」时弹出的小窗口", "fields": [{"k": "modal.eye", "l": "小标题"}, {"k": "modal.title", "l": "标题"}, {"k": "modal.sub", "l": "说明文字"}, {"k": "modal.labelTitle", "l": "输入框一 · 标签"}, {"k": "modal.labelUrl", "l": "输入框二 · 标签"}, {"k": "modal.labelDesc", "l": "输入框三 · 标签"}, {"k": "modal.cancel", "l": "取消按钮"}, {"k": "modal.save", "l": "保存按钮"}]}]</script>
+<script>
+(function () {
+  var SCHEMA = JSON.parse(document.getElementById('schema').textContent);
+  var mount = document.getElementById('mount');
+  var statusEl = document.getElementById('status');
+  var saveBtn = document.getElementById('save');
+  var toastEl = document.getElementById('toast');
+  var state = { site: {}, works: [] };
+  var inputs = [];
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 3000);
+  }
+
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (o, k) { return (o && o[k] !== undefined) ? o[k] : ''; }, obj);
+  }
+  function setPath(obj, path, value) {
+    var parts = path.split('.');
+    var cur = obj;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (typeof cur[parts[i]] !== 'object' || cur[parts[i]] === null) cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    cur[parts[parts.length - 1]] = value;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function field(labelText, value, onInput) {
+    var wrap = el('label', 'field');
+    wrap.appendChild(el('span', 'lbl', labelText));
+    var multi = value.indexOf('<') !== -1 || value.length > 40;
+    var input = multi ? el('textarea') : el('input');
+    if (multi) input.rows = 3; else input.type = 'text';
+    input.value = value;
+    input.addEventListener('input', function () { onInput(input.value); });
+    wrap.appendChild(input);
+    inputs.push(input);
+    return wrap;
+  }
+
+  function renderSite() {
+    mount.innerHTML = '';
+    inputs = [];
+    SCHEMA.forEach(function (sec) {
+      var card = el('section', 'card');
+      card.appendChild(el('h2', null, sec.name));
+      card.appendChild(el('p', 'desc', sec.desc));
+      sec.fields.forEach(function (f) {
+        var v = getPath(state.site, f.k);
+        card.appendChild(field(f.l, String(v === undefined || v === null ? '' : v), function (nv) {
+          setPath(state.site, f.k, nv);
+        }));
+      });
+      mount.appendChild(card);
+    });
+  }
+
+  function renderWorks() {
+    var card = el('section', 'card');
+    card.appendChild(el('h2', null, '作品卡片'));
+    card.appendChild(el('p', 'desc', '顺序就是展示顺序；保存后作品集页面立即更新。'));
+    var box = el('div');
+    card.appendChild(box);
+    mount.appendChild(card);
+
+    state.works.forEach(function (w, i) {
+      var item = el('div', 'work');
+      var head = el('div', 'work-head');
+      head.appendChild(el('b', null, '第 ' + (i + 1) + ' 张卡片'));
+      var ops = el('div');
+      var up = el('button', 'mini', '上移'); up.type = 'button';
+      up.onclick = function () { if (i > 0) { var t = state.works[i - 1]; state.works[i - 1] = w; state.works[i] = t; renderAll(); } };
+      var down = el('button', 'mini', '下移'); down.type = 'button';
+      down.onclick = function () { if (i < state.works.length - 1) { var t = state.works[i + 1]; state.works[i + 1] = w; state.works[i] = t; renderAll(); } };
+      var del = el('button', 'mini danger', '删除'); del.type = 'button';
+      del.onclick = function () { if (confirm('确定删掉「' + (w.title || '这个作品') + '」？')) { state.works.splice(i, 1); renderAll(); } };
+      ops.appendChild(up); ops.appendChild(down); ops.appendChild(del);
+      head.appendChild(ops);
+      item.appendChild(head);
+
+      item.appendChild(field('作品名称', w.title || '', function (v) { w.title = v; }));
+      item.appendChild(field('作品链接', w.url || '', function (v) { w.url = v; }));
+      item.appendChild(field('一句话描述', w.description || '', function (v) { w.description = v; }));
+      item.appendChild(field('标签（英文逗号分隔）', w.tags || '', function (v) { w.tags = v; }));
+      item.appendChild(field('右上角英文角标（可留空）', w.kind || '', function (v) { w.kind = v; }));
+      box.appendChild(item);
+    });
+
+    var add = el('button', 'btn', '+ 新增一个作品');
+    add.type = 'button';
+    add.onclick = function () {
+      state.works.push({ title: '', url: '', description: '', tags: '', kind: '' });
+      renderAll();
+    };
+    card.appendChild(add);
+  }
+
+  function renderAll() {
+    mount.innerHTML = '';
+    inputs = [];
+    renderSite();
+    renderWorks();
+  }
+
+  function load() {
+    statusEl.textContent = '正在加载…';
+    fetch('/.netlify/functions/content', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        state.site = (d && d.site) || {};
+        state.works = (d && d.works && d.works.works) || [];
+        renderAll();
+        statusEl.textContent = '已加载 ' + inputs.length + ' 个字段 · ' + state.works.length + ' 个作品';
+        saveBtn.disabled = false;
+      })
+      .catch(function () {
+        statusEl.textContent = '加载失败，请刷新重试';
+      });
+  }
+
+  saveBtn.onclick = function () {
+    saveBtn.disabled = true;
+    statusEl.textContent = '正在保存…';
+    fetch('/.netlify/functions/content', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ site: state.site, works: { works: state.works } })
+    }).then(function (r) { return r.json(); }).then(function () {
+      saveBtn.disabled = false;
+      statusEl.textContent = '已保存，刷新网站即可看到';
+      toast('保存成功，刷新网站就能看到');
+    }).catch(function () {
+      saveBtn.disabled = false;
+      statusEl.textContent = '保存失败，请重试';
+      toast('保存失败，请检查网络');
+    });
+  };
+
+  load();
+})();
+</script>
+</body>
+</html>

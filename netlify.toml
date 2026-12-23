@@ -1,4 +1,7 @@
 # Netlify 部署配置：纯静态站点，没有构建步骤
+[functions]
+  directory = "netlify/functions"
+
 [build]
   publish = "."
 
