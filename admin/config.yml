@@ -2,11 +2,11 @@
 # 登录方式：GitHub 账号直接授权（PKCE 流程，不输密码）
 # app_id 是 GitHub OAuth App 的公开标识（Client ID），不含密钥
 backend:
-  name: github
-  repo: abyss501/zhangxin-portfolio
+  name: git-gateway
   branch: main
-  auth_type: pkce
-  app_id: Ov23licfgHvZjYAX2PEo
+  site_domain: zhangxin-portfolio-0q0l.netlify.app
+  identity_url: https://zhangxin-portfolio-0q0l.netlify.app/.netlify/identity
+  gateway_url: https://zhangxin-portfolio-0q0l.netlify.app/.netlify/git
 
 
 media_folder: 'assets/uploads'
